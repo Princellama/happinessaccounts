@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eternal Happiness Convention — Accounts Dept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Inter:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF8F3;
+    --surface:#FFFFFF;
+    --ink:#1E2A38;
+    --ink-soft:#5B6B7C;
+    --ink-faint:#8B97A4;
+    --gold:#C08A2E;
+    --gold-soft:#F3E6CB;
+    --teal:#2F6E6E;
+    --teal-soft:#E1EEEC;
+    --rose:#B5566B;
+    --rose-soft:#F5E3E7;
+    --line:#E7E2D6;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:60px;
+  }
+  a{color:var(--teal);}
+
+  /* Header */
+  header.masthead{
+    background:linear-gradient(160deg,#1E2A38 0%,#26384B 60%,#2F4256 100%);
+    color:#F5F1E6;
+    padding:38px 20px 30px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.masthead::after{
+    content:"";
+    position:absolute;
+    right:-40px; top:-40px;
+    width:180px; height:180px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(192,138,46,0.35), transparent 70%);
+  }
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:600;
+    margin-bottom:8px;
+  }
+  h1.title{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:clamp(28px,7vw,38px);
+    margin:0 0 6px;
+    line-height:1.08;
+  }
+  .subtitle{
+    font-size:14px;
+    color:#C9D2DA;
+    max-width:520px;
+  }
+  .badge-row{
+    display:flex;
+    gap:8px;
+    margin-top:18px;
+    flex-wrap:wrap;
+  }
+  .badge{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.18);
+    color:#F5F1E6;
+    font-size:12px;
+    padding:6px 12px;
+    border-radius:999px;
+    font-weight:500;
+  }
+
+  main{
+    max-width:720px;
+    margin:0 auto;
+    padding:0 16px;
+  }
+
+  /* Day tabs */
+  .day-tabs{
+    display:flex;
+    gap:8px;
+    margin:22px 0 18px;
+    position:sticky;
+    top:0;
+    background:var(--bg);
+    padding:14px 0 10px;
+    z-index:10;
+  }
+  .day-tab{
+    flex:1;
+    text-align:center;
+    padding:12px 6px;
+    border-radius:12px;
+    border:1px solid var(--line);
+    background:var(--surface);
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:15px;
+    color:var(--ink-soft);
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .day-tab .d-date{
+    display:block;
+    font-family:'Inter',sans-serif;
+    font-weight:500;
+    font-size:11px;
+    color:var(--ink-faint);
+    margin-top:2px;
+  }
+  .day-tab.active{
+    background:var(--ink);
+    color:#F5F1E6;
+    border-color:var(--ink);
+  }
+  .day-tab.active .d-date{color:#C9D2DA;}
+
+  .day-panel{display:none;}
+  .day-panel.active{display:block;}
+
+  /* Schedule cards (signature element) */
+  .sched-card{
+    display:flex;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-left:4px solid var(--gold);
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:10px;
+    align-items:center;
+    gap:14px;
+  }
+  .sched-card.check-in{border-left-color:var(--teal);}
+  .sched-card.deposit{border-left-color:var(--rose);}
+  .sched-time{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:20px;
+    font-variant-numeric:tabular-nums;
+    min-width:82px;
+  }
+  .sched-time small{
+    display:block;
+    font-family:'Inter',sans-serif;
+    font-weight:500;
+    font-size:10.5px;
+    color:var(--ink-faint);
+    text-transform:uppercase;
+    letter-spacing:.05em;
+  }
+  .sched-body{flex:1;}
+  .sched-title{font-weight:600; font-size:14.5px;}
+  .sched-meta{font-size:12.5px; color:var(--ink-soft); margin-top:2px;}
+  .sched-note{font-size:11.5px; color:var(--gold); margin-top:3px; font-weight:500;}
+
+  /* Section shell */
+  section.block{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    margin-bottom:14px;
+    overflow:hidden;
+  }
+  section.block > summary,
+  details.block > summary{
+    list-style:none;
+    cursor:pointer;
+    padding:16px 18px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:17px;
+  }
+  details > summary::-webkit-details-marker{display:none;}
+  details > summary::after{
+    content:"+";
+    font-family:'Inter',sans-serif;
+    font-weight:400;
+    font-size:22px;
+    color:var(--ink-faint);
+    transition:transform .2s ease;
+  }
+  details[open] > summary::after{content:"–";}
+  .block-inner{padding:0 18px 18px;}
+  .section-tag{
+    display:inline-block;
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    padding:3px 9px;
+    border-radius:6px;
+    margin-bottom:10px;
+  }
+  .tag-gold{background:var(--gold-soft); color:#8A6416;}
+  .tag-teal{background:var(--teal-soft); color:var(--teal);}
+  .tag-rose{background:var(--rose-soft); color:var(--rose);}
+
+  /* Roster tables */
+  table.roster{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+  }
+  table.roster th{
+    text-align:left;
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    color:var(--ink-faint);
+    border-bottom:1px solid var(--line);
+    padding:6px 8px;
+    font-weight:600;
+  }
+  table.roster td{
+    padding:8px 8px;
+    border-bottom:1px solid #F0EDE3;
+    vertical-align:top;
+  }
+  table.roster tr:last-child td{border-bottom:none;}
+  .role-pill{
+    display:inline-block;
+    font-size:10.5px;
+    font-weight:600;
+    padding:2px 8px;
+    border-radius:999px;
+  }
+  .role-Overseer, .role-Assistant{background:var(--gold-soft); color:#8A6416;}
+  .role-Box{background:var(--teal-soft); color:var(--teal);}
+  .role-Counter{background:#E4E8F5; color:#3B4A9E;}
+  .role-Key{background:var(--rose-soft); color:var(--rose);}
+  .role-none{color:var(--ink-faint);}
+  .key-star{color:var(--rose); font-weight:700;}
+
+  /* Roster cards (mobile-friendly) */
+  .roster-card{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    padding:11px 0;
+    border-bottom:1px solid #F0EDE3;
+  }
+  .roster-card:last-child{border-bottom:none;}
+  .roster-id{min-width:0;}
+  .roster-name{font-weight:600; font-size:14px; line-height:1.3;}
+  .roster-meta{font-size:11.5px; color:var(--ink-faint); margin-top:1px;}
+  .roster-badges{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:4px;
+    flex-shrink:0;
+  }
+  .combo-pill{
+    display:inline-block;
+    font-size:11px;
+    font-weight:600;
+    padding:3px 9px;
+    border-radius:999px;
+    white-space:nowrap;
+  }
+  .combo-Box-Inside{background:#FBECD9; color:#96631A;}
+  .combo-Box-Outside{background:#DEEDEC; color:#2B6664;}
+  .combo-Counter{background:#E4E8F5; color:#3B4A9E;}
+  .combo-Overseer, .combo-Assistant{background:var(--gold-soft); color:#8A6416;}
+  .combo-Key-Inside{background:#F5E3E7; color:#96354D;}
+  .combo-Key-Outside{background:#F5E3E7; color:#96354D;}
+  .combo-Security{background:#E7E1F2; color:#5B3E96;}
+  .combo-none{background:#F0EDE3; color:var(--ink-faint);}
+
+  .kiosk-shift{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    padding:10px 0;
+    border-bottom:1px solid #F0EDE3;
+    font-size:13px;
+  }
+  .kiosk-shift:last-child{border-bottom:none;}
+  .kiosk-time{font-weight:600; min-width:150px;}
+  .kiosk-time small{display:block; font-weight:500; color:var(--ink-faint); font-size:11px;}
+  .kiosk-vols{color:var(--ink-soft); text-align:right;}
+
+  /* Steps */
+  ol.steps{
+    margin:0; padding:0; list-style:none;
+    counter-reset:step;
+  }
+  ol.steps li{
+    counter-increment:step;
+    display:flex;
+    gap:12px;
+    padding:10px 0;
+    border-bottom:1px solid #F0EDE3;
+    font-size:13.5px;
+    line-height:1.45;
+  }
+  ol.steps li:last-child{border-bottom:none;}
+  ol.steps li::before{
+    content:counter(step);
+    flex-shrink:0;
+    width:24px; height:24px;
+    background:var(--ink);
+    color:#F5F1E6;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:12px; font-weight:600;
+    font-family:'Fraunces',serif;
+  }
+  ul.checklist{margin:0; padding:0; list-style:none;}
+  ul.checklist li{
+    display:flex; gap:10px; align-items:flex-start;
+    padding:9px 0; border-bottom:1px solid #F0EDE3;
+    font-size:13.5px; line-height:1.4;
+  }
+  ul.checklist li:last-child{border-bottom:none;}
+  ul.checklist li::before{
+    content:"";
+    flex-shrink:0;
+    width:16px; height:16px;
+    margin-top:2px;
+    border:1.5px solid var(--ink-faint);
+    border-radius:5px;
+  }
+
+  .note-box{
+    background:var(--gold-soft);
+    border:1px solid #E8D5A8;
+    border-radius:10px;
+    padding:12px 14px;
+    font-size:12.5px;
+    color:#6B4E13;
+    margin-top:10px;
+    line-height:1.5;
+  }
+  .placeholder-box{
+    background:#F6F5F0;
+    border:1px dashed var(--ink-faint);
+    border-radius:10px;
+    padding:12px 14px;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin-top:10px;
+    line-height:1.5;
+  }
+
+  .contact-mini{font-size:11.5px; color:var(--ink-faint); margin-top:1px;}
+
+  /* Category dividers */
+  .category-divider{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:28px 0 12px;
+  }
+  .category-divider .line{
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+  .category-divider .cat-label{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:13px;
+    letter-spacing:.03em;
+    padding:5px 14px;
+    border-radius:999px;
+    white-space:nowrap;
+  }
+  .cat-kiosk{background:var(--teal-soft); color:var(--teal);}
+  .cat-report{background:var(--rose-soft); color:var(--rose);}
+  .category-divider:first-of-type{margin-top:8px;}
+
+  footer{
+    text-align:center;
+    font-size:11.5px;
+    color:var(--ink-faint);
+    padding:26px 20px 10px;
+  }
+
+  @media (max-width:400px){
+    .day-tab{font-size:13px; padding:10px 4px;}
+    .sched-time{font-size:17px; min-width:70px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="eyebrow">Accounts Department</div>
+  <h1 class="title">Eternal Happiness Convention</h1>
+  <div class="subtitle">Collection, kiosk, and reporting operations — Friday, July 3 through Sunday, July 5, 2026.</div>
+  <div class="badge-row">
+    <span class="badge">Overseer: Eric Barayuga</span>
+    <span class="badge">Assistant: Miguel Torres</span>
+  </div>
+</header>
+
+<main>
+
+  <div class="day-tabs" id="dayTabs">
+    <div class="day-tab active" data-day="fri">Friday<span class="d-date">Jul 3</span></div>
+    <div class="day-tab" data-day="sat">Saturday<span class="d-date">Jul 4</span></div>
+    <div class="day-tab" data-day="sun">Sunday<span class="d-date">Jul 5</span></div>
+  </div>
+
+  <!-- FRIDAY -->
+  <div class="day-panel active" id="panel-fri">
+    <section class="block">
+      <details open>
+        <summary>Collection Schedule <span></span></summary>
+        <div class="block-inner">
+          <div class="sched-card check-in">
+            <div class="sched-time">7:45<small>AM report</small></div>
+            <div class="sched-body"><div class="sched-title">Daily Check-In</div><div class="sched-meta">Upstairs</div></div>
+          </div>
+          <div class="sched-card">
+            <div class="sched-time">9:20<small>AM collect</small></div>
+            <div class="sched-body"><div class="sched-title">Morning Collection</div><div class="sched-meta">Downstairs Lobby Kiosk · report 9:10 AM</div><div class="sched-note">During Music-Video Presentation</div></div>
+          </div>
+          <div class="sched-card">
+            <div class="sched-time">1:35<small>PM collect</small></div>
+            <div class="sched-body"><div class="sched-title">Afternoon Collection</div><div class="sched-meta">Downstairs Lobby Kiosk · report 1:25 PM</div><div class="sched-note">During Music-Video Presentation</div></div>
+          </div>
+          <div class="sched-card">
+            <div class="sched-time">4:00<small>PM collect</small></div>
+            <div class="sched-body"><div class="sched-title">Post-Convention Collection</div><div class="sched-meta">Downstairs Lobby Kiosk · report 3:50 PM</div><div class="sched-note">30 min after closing</div></div>
+          </div>
+          <div class="sched-card deposit">
+            <div class="sched-time">—</div>
+            <div class="sched-body"><div class="sched-title">Deposit</div><div class="sched-meta">Time TBD — see End of Day Routine</div></div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="block">
+      <details>
+        <summary>Kiosk Shifts</summary>
+        <div class="block-inner" id="kiosk-fri"></div>
+      </details>
+    </section>
+  </div>
+
+  <!-- SATURDAY -->
+  <div class="day-panel" id="panel-sat">
+    <section class="block">
+      <details open>
+        <summary>Collection Schedule</summary>
+        <div class="block-inner">
+          <div class="sched-card check-in">
+            <div class="sched-time">7:45<small>AM report</small></div>
+            <div class="sched-body"><div class="sched-title">Daily Check-In</div><div class="sched-meta">Upstairs</div></div>
+          </div>
+          <div class="sched-card">
+            <div class="sched-time">9:20<small>AM collect</small></div>
+            <div class="sched-body"><div class="sched-title">Morning Collection</div><div class="sched-meta">Downstairs Lobby Kiosk · report 9:10 AM</div><div class="sched-note">During Music-Video Presentation</div></div>
+          </div>
+          <div class="sched-card">
+            <div class="sched-time">1:35<small>PM collect</small></div>
+            <div class="sched-body"><div class="sched-title">Afternoon Collection</div><div class="sched-meta">Downstairs Lobby Kiosk · report 1:25 PM</div><div class="sched-note">During Music-Video Presentation</div></div>
+          </div>
+          <div class="sched-card">
+            <div class="sched-time">5:00<small>PM collect</small></div>
+            <div class="sched-body"><div class="sched-title">Post-Convention Collection</div><div class="sched-meta">Downstairs Lobby Kiosk · report 4:50 PM</div><div class="sched-note">30 min after closing</div></div>
+          </div>
+          <div class="sched-card deposit">
+            <div class="sched-time">—</div>
+            <div class="sched-body"><div class="sched-title">Deposit</div><div class="sched-meta">Time TBD — see End of Day Routine</div></div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="block">
+      <details>
+        <summary>Kiosk Shifts</summary>
+        <div class="block-inner" id="kiosk-sat"></div>
+      </details>
+    </section>
+  </div>
+
+  <!-- SUNDAY -->
+  <div class="day-panel" id="panel-sun">
+    <section class="block">
+      <details open>
+        <summary>Collection Schedule</summary>
+        <div class="block-inner">
+          <div class="sched-card check-in">
+            <div class="sched-time">7:45<small>AM report</small></div>
+            <div class="sched-body"><div class="sched-title">Daily Check-In</div><div class="sched-meta">Upstairs</div></div>
+          </div>
+          <div class="sched-card">
+            <div class="sched-time">9:20<small>AM collect</small></div>
+            <div class="sched-body"><div class="sched-title">Morning Collection</div><div class="sched-meta">Downstairs Lobby Kiosk · report 9:10 AM</div><div class="sched-note">During Music-Video Presentation</div></div>
+          </div>
+          <div class="sched-card">
+            <div class="sched-time">1:35<small>PM collect</small></div>
+            <div class="sched-body"><div class="sched-title">Afternoon Collection</div><div class="sched-meta">Downstairs Lobby Kiosk · report 1:25 PM</div><div class="sched-note">During Music-Video Presentation</div></div>
+          </div>
+          <div class="sched-card">
+            <div class="sched-time">4:05<small>PM report</small></div>
+            <div class="sched-body"><div class="sched-title">Post-Convention Collection</div><div class="sched-meta">Downstairs Lobby Kiosk</div><div class="sched-note">30 min after closing — collection time TBD</div></div>
+          </div>
+          <div class="sched-card deposit">
+            <div class="sched-time">—</div>
+            <div class="sched-body"><div class="sched-title">Deposit</div><div class="sched-meta">Time TBD — see End of Day Routine</div></div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="block">
+      <details>
+        <summary>Kiosk Shifts</summary>
+        <div class="block-inner" id="kiosk-sun"></div>
+      </details>
+    </section>
+  </div>
+
+  <div class="category-divider">
+    <div class="line"></div>
+    <div class="cat-label" style="background:var(--gold-soft); color:#8A6416;">Contacts</div>
+    <div class="line"></div>
+  </div>
+
+  <!-- ROSTER -->
+  <section class="block">
+    <details>
+      <summary>Brothers Roster — Box, Counter &amp; Security</summary>
+      <div class="block-inner">
+        <div class="roster-card">
+          <div class="roster-id"><div class="roster-name">Eric Barayuga</div><div class="roster-meta">808-218-1903 · Kalihi</div></div>
+          <div class="roster-badges"><span class="combo-pill combo-Overseer">Overseer</span></div>
+        </div>
+        <div class="roster-card">
+          <div class="roster-id"><div class="roster-name">Miguel Torres</div><div class="roster-meta">808-687-1087 · Thai-Group McCully</div></div>
+          <div class="roster-badges"><span class="combo-pill combo-Assistant">Assistant</span></div>
+        </div>
+        <div class="roster-card">
+          <div class="roster-id"><div class="roster-name">Luke Rivera</div><div class="roster-meta">808-220-7525 · Kalihi</div></div>
+          <div class="roster-badges"><span class="combo-pill combo-Box-Inside">Box · Inside</span></div>
+        </div>
+        <div class="roster-card">
+          <div class="roster-id"><div class="roster-name">Richie Anzai</div><div class="roster-meta">808-375-7653 · Kalihi</div></div>
+          <div class="roster-badges"><span class="combo-pill combo-Box-Outside">Box · Outside</span></div>
+        </div>
+        <div class="roster-card">
+          <div class="roster-id"><div class="roster-name">Emilio Calixto <span class="key-star">*</span></div><div class="roster-meta">952-454-8300 · McCully</div></div>
+          <div class="roster-badges"><span class="combo-pill combo-Key-Outside">Key · Outside</span></div>
+        </div>
+        <div class="roster-card">
+          <div class="roster-id"><div class="roster-name">Robert Cabiling</div><div class="roster-meta">808-725-8630 · Kalihi</div></div>
+          <div class="roster-badges"><span class="combo-pill combo-Counter">Counter</span></div>
+        </div>
+        <div class="roster-card">
+          <div class="roster-id"><div class="roster-name">Kailyr Requillo</div><div class="roster-meta">808-589-9506 · Kalihi</div></div>
+          <div class="roster-badges"><span class="combo-pill combo-Box-Inside">Box · Inside</span></div>
+        </div>
+        <div class="roster-card">
+          <div class="roster-id"><div class="roster-name">—</div><div class="roster-meta">Kalihi</div></div>
+          <div class="roster-badges"><span class="combo-pill combo-none">—</span></div>
+        </div>
+        <div class="roster-card">
+          <div class="roster-id"><div class="roster-name">BJ Akui</div><div class="roster-meta">(808) 330-7306 · Hawaiian</div></div>
+          <div class="roster-badges"><span class="combo-pill combo-Box-Outside">Outside</span></div>
+        </div>
+        <div class="roster-card">
+          <div class="roster-id"><div class="roster-name">Daniel Tolentino <span class="key-star">*</span></div><div class="roster-meta">(808) 853-7020 · Hawaiian</div></div>
+          <div class="roster-badges"><span class="combo-pill combo-Key-Inside">Key · Inside</span></div>
+        </div>
+        <div class="roster-card">
+          <div class="roster-id"><div class="roster-name">Michael LaRue</div><div class="roster-meta">808-392-0417 · Hawaiian</div></div>
+          <div class="roster-badges"><span class="combo-pill combo-Security">Security</span></div>
+        </div>
+        <div class="roster-card">
+          <div class="roster-id"><div class="roster-name">Ray Sugai</div><div class="roster-meta">—</div></div>
+          <div class="roster-badges"><span class="combo-pill combo-none">—</span></div>
+        </div>
+        <div class="note-box"><span class="key-star">*</span> denotes team lead ("Key")</div>
+      </div>
+    </details>
+  </section>
+
+  <!-- KIOSK VOLUNTEERS -->
+  <section class="block">
+    <details>
+      <summary>Kiosk Volunteers — Contacts</summary>
+      <div class="block-inner">
+        <table class="roster" id="kiosk-contacts"></table>
+      </div>
+    </details>
+  </section>
+
+  <div class="category-divider">
+    <div class="line"></div>
+    <div class="cat-label cat-kiosk">Kiosk Operations</div>
+    <div class="line"></div>
+  </div>
+
+  <!-- KIOSK INSTRUCTIONS -->
+  <section class="block">
+    <details>
+      <summary>Kiosk Instructions</summary>
+      <div class="block-inner">
+        <span class="section-tag tag-teal">Kiosk Attendants</span>
+
+        <div class="sched-title" style="margin:4px 0 6px;">Before the event</div>
+        <ul class="checklist">
+          <li>Be comfortable making a one-time or recurring donation on donate.jw.org, know your country's payment options, and review the Online Help / FAQ sections.</li>
+          <li>Know how to help someone create a jw.org account or check whether they already have one.</li>
+          <li>Review the "Event Donations" info sheet so you can answer common questions.</li>
+          <li>If approved to use the Mobile Point-of-Sale (GiveStar) app, review those instructions and run a test donation.</li>
+        </ul>
+
+        <div class="sched-title" style="margin:14px 0 6px;">At the kiosk</div>
+        <ul class="checklist">
+          <li>Help attendees make an online donation on their own phone, or through the GiveStar app.</li>
+          <li>Answer donation questions using the info sheet or donate.jw.org; hand out a printed info sheet if asked.</li>
+          <li>If someone asks how much to give, remind them it's a personal decision — every amount is appreciated.</li>
+          <li>For general questions, show them where to find the answer on donate.jw.org.</li>
+          <li>If someone prefers to donate later, let them know they can ask a trusted brother or sister in their congregation.</li>
+          <li>For detailed or account-specific questions, show them how to use "Contact Us" on donate.jw.org.</li>
+        </ul>
+
+        <div class="sched-title" style="margin:14px 0 6px;">Security standards</div>
+        <ul class="checklist">
+          <li>Never accept cash or checks at the kiosk — those go in a contribution box.</li>
+          <li>Never use your own account to donate on someone else's behalf (GiveStar is the one approved exception).</li>
+          <li>Never look at a donor's card number or personal details.</li>
+          <li>Never view or help enter a donor's password.</li>
+        </ul>
+        <div class="note-box">Summarized from "Instructions for Donation Information Booths."</div>
+      </div>
+    </details>
+  </section>
+
+  <!-- MOBILE POINT OF SALE -->
+  <section class="block">
+    <details>
+      <summary>Mobile Point of Sale Instructions</summary>
+      <div class="block-inner">
+        <span class="section-tag tag-rose">Approved GiveStar Attendants</span>
+        <p style="font-size:13px; color:var(--ink-soft); margin-top:8px;">GiveStar lets an approved kiosk attendant take donations by tap-to-pay on their own phone. It's confidential and only for attendants approved by the Accounts Overseer — wear your ID badge while using it.</p>
+
+        <div class="sched-title" style="margin:14px 0 6px;">Set up before the event</div>
+        <ol class="steps">
+          <li>iPhone: on an iPhone XS or newer with iOS 16+, download "Givestar" from the App Store.</li>
+          <li>Android: on an NFC-capable phone with Android 10+, download "Givestar" from the Play Store.</li>
+          <li>Create an account with your personal email, and allow location access "while using the app."</li>
+          <li>Run one test donation before your shift.</li>
+        </ol>
+
+        <div class="sched-title" style="margin:14px 0 6px;">Accepting a donation</div>
+        <ol class="steps">
+          <li>Open the app and select "Tap to donate."</li>
+          <li>Search for your country's campaign using its ISO code + "-JW-Events" (e.g. "USA-JW-Events") and select it.</li>
+          <li>Confirm the donor's card or device supports tap-to-pay.</li>
+          <li>Let the donor know this method won't generate an emailed receipt or letter of appreciation — donate.jw.org can provide one if they want it.</li>
+          <li>Hand the donor your phone and talk them through entering their amount and completing it.</li>
+          <li>Help them locate the NFC reader — top of the phone (front/back) on iPhone, usually the back on Android.</li>
+          <li>Assist with the tap if needed, but don't look at the amount they enter.</li>
+          <li>Once complete, return to the donation page for the next donor.</li>
+        </ol>
+
+        <div class="sched-title" style="margin:14px 0 6px;">Troubleshooting</div>
+        <ul class="checklist">
+          <li>Check for a solid cellular or Wi-Fi signal.</li>
+          <li>Confirm the card is tap-to-pay compatible and the phone has an NFC reader.</li>
+          <li>Remove a thick phone case if it's interfering with the NFC reader.</li>
+          <li>Restart the Givestar app.</li>
+        </ul>
+
+        <div class="sched-title" style="margin:14px 0 6px;">Good to know</div>
+        <ul class="checklist">
+          <li>Accepted cards: Visa, Mastercard, and Amex; Discover only works via Apple Pay.</li>
+          <li>Mobile wallets work too — Apple Pay, Google Pay, Samsung Pay.</li>
+          <li>The donor's statement will show a donate.jw.org charge, not "Givestar."</li>
+          <li>No donor or payment info is stored on the phone or in the app.</li>
+          <li>Missed the event? Donors can still give anytime at donate.jw.org.</li>
+        </ul>
+        <div class="note-box">Summarized from "Instructions for Mobile Point-of-Sale Application."</div>
+      </div>
+    </details>
+  </section>
+
+  <div class="category-divider">
+    <div class="line"></div>
+    <div class="cat-label cat-report">Reporting &amp; Close-Out</div>
+    <div class="line"></div>
+  </div>
+
+  <!-- REPORTING -->
+  <section class="block">
+    <details>
+      <summary>Reporting Requirements</summary>
+      <div class="block-inner">
+        <span class="section-tag tag-gold">Counters</span>
+        <ol class="steps">
+          <li>Record every donation receipt by hand at the point of collection — date, session, amount, and collector initials.</li>
+          <li>After each collection, bring the handwritten log to the counting table for verification against cash/checks on hand.</li>
+        </ol>
+        <span class="section-tag tag-rose" style="margin-top:12px;">Overseer</span>
+        <ol class="steps" style="counter-reset: step 2;">
+          <li>Enter the verified totals into the computer record.</li>
+          <li>Print the completed record and file it with that session's handwritten log and terminal batch report.</li>
+        </ol>
+      </div>
+    </details>
+  </section>
+
+  <!-- END OF DAY -->
+  <section class="block">
+    <details>
+      <summary>End of Day Routine</summary>
+      <div class="block-inner">
+        <span class="section-tag tag-rose">Overseer &amp; Assistant</span>
+        <ul class="checklist">
+          <li>Collect all boxes after the final (post-convention) collection.</li>
+          <li>Count cash per session and verify against handwritten receipt logs.</li>
+          <li>Enter and print final computer records for the day.</li>
+          <li>Prepare cash for deposit.</li>
+          <li>Place checks into labeled envelopes.</li>
+          <li>Two-person verification and sign-off on totals.</li>
+          <li>Secure cash/checks per convention protocol until deposit.</li>
+          <li>Send the team report via WhatsApp.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- WHATSAPP -->
+  <section class="block">
+    <details>
+      <summary>WhatsApp Communication</summary>
+      <div class="block-inner">
+        <p style="font-size:13.5px; color:var(--ink-soft); margin-top:0;">One group for the full accounts crew — collectors, counters, and kiosk watch.</p>
+        <ul class="checklist">
+          <li>Group name: "Accounts Dept — Eternal Happiness Convention"</li>
+          <li>Pin collection times, terminal steps, and Overseer's number to the top.</li>
+          <li>Post the daily team report each evening after deposit.</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+</main>
+
+<footer>Eternal Happiness Convention · Accounts Department · Jul 3–5, 2026</footer>
+
+<script>
+  const kioskData = {
+    fri: [
+      ["Kiosk Morning 1","8:15 – 8:40 AM","Tanya Torres, Young Soon Oie"],
+      ["Kiosk Morning 2","8:40 – 9:05 AM","Francine Thompson, Maria Goya"],
+      ["Kiosk Morning 3","9:05 – 9:30 AM","Diane Ballan, Claire Hazzard"],
+      ["Kiosk Lunch 1","12:00 – 12:34 PM","Jazmine Kalingo, Pranee Kalingo"],
+      ["Kiosk Lunch 2","12:34 – 1:05 PM","Eka Mulnichuk, Priscilla Silvestri"],
+      ["Kiosk Lunch 3","1:05 – 1:35 PM","Sarah Nicolas, Emme Tabije"],
+      ["Departure Coverage","3:30 – 4:00 PM","Cheryl Piedad, Hau'oli Tabije"],
+    ],
+    sat: [
+      ["Kiosk Morning 1","8:15 – 8:40 AM","Tanya Torres, Young Soon Oie"],
+      ["Kiosk Morning 2","8:40 – 9:05 AM","Francine Thompson, Maria Goya"],
+      ["Kiosk Morning 3","9:05 – 9:30 AM","Diane Ballan, Claire Hazzard"],
+      ["Kiosk Lunch 1","12:00 – 12:34 PM","Shelly Emoto, Jessica Tabije"],
+      ["Kiosk Lunch 2","12:34 – 1:05 PM","Jazmine Kalingo, Josie Sagon"],
+      ["Kiosk Lunch 3","1:05 – 1:35 PM","Kaitlyn Requillo, Priscilla Silvestri"],
+      ["Departure Coverage","4:30 – 5:00 PM","Sarah Nicolas, Hau'oli Tabije"],
+    ],
+    sun: [
+      ["Kiosk Morning 1","8:15 – 8:40 AM","Tanya Torres, Young Soon Oie"],
+      ["Kiosk Morning 2","8:40 – 9:05 AM","Francine Thompson, Maria Goya"],
+      ["Kiosk Morning 3","9:05 – 9:30 AM","Diane Ballan, Claire Hazzard"],
+      ["Kiosk Lunch 1","12:00 – 12:34 PM","Shelly Emoto, Jessica Tabije"],
+      ["Kiosk Lunch 2","12:34 – 1:05 PM","Emme Tabije, Cheryl Piedad"],
+      ["Kiosk Lunch 3","1:05 – 1:35 PM","Kaitlyn Requillo, Eka Mulnichuk"],
+      ["Departure Coverage","3:45 – 4:15 PM","Josie Sagon, Hau'oli Tabije"],
+    ],
+  };
+
+  for (const day in kioskData) {
+    const container = document.getElementById('kiosk-' + day);
+    kioskData[day].forEach(([title, time, vols]) => {
+      const row = document.createElement('div');
+      row.className = 'kiosk-shift';
+      row.innerHTML = `<div class="kiosk-time">${title}<small>${time}</small></div><div class="kiosk-vols">${vols}</div>`;
+      container.appendChild(row);
+    });
+  }
+
+  const contacts = [
+    ["Bro. Emilio Calixto","—","—"],
+    ["Tanya Torres","808-232-7588","torrestanya.hi@gmail.com"],
+    ["Claire Hazzard","808-294-1842","Hazzardclaire32@gmail.com"],
+    ["Maria Goya","808-348-2190","Arimpg@icloud.com"],
+    ["Francine Thompson","917-214-9222","Frankitty319@gmail.com"],
+    ["Pranee Kalingo","808-517-8033","praneekalingo2519@gmail.com"],
+    ["Shelly Emoto","808-221-1346","semoto.sparkle@gmail.com"],
+    ["Jazmine Kalingo","808-469-1891","j0636405580@gmail.com"],
+    ["Jessica Tabije","808-589-6001","jtabije@pacthawaii.org"],
+    ["Emme Tabije","808-393-4215","emme98212@gmail.com"],
+    ["Hau'oli Tabije","808-724-1163","hauolit31@gmail.com"],
+    ["Young Soon Oie","808-306-2441","oie19641125@icloud.com"],
+    ["Gayle Zane","808-389-7978","gylzane@gmail.com"],
+    ["Diana Ballan","808-452-9333","dnalynteal31@gmail.com"],
+    ["Josie Sagon","808-382-8581","jackbee.bb420@gmail.com"],
+    ["Eka Mulnichuk","931-935-9832","ekuna.kirvalidze@gmail.com"],
+    ["Priscilla Silvestri","808-319-8240","Saulpri@hotmail.com"],
+    ["Kaitlyn Requillo","808-687-1669","kaitlynrequillo@gmail.com"],
+    ["Cheryl Piedad","808-772-0669","cep5714@gmail.com"],
+    ["Sarah Nicolas","808-232-1129","sarahj_nicolas@hotmail.com"],
+    ["Maya Tabije","808-797-8622","—"],
+    ["Brook Calixto","651-261-0107","—"],
+    ["Rochelle Adamson","443-621-5368","—"],
+    ["Jillian Simeon","808-838-9497","—"],
+    ["Rolan Simeon","—","—"],
+  ];
+  const ct = document.getElementById('kiosk-contacts');
+  ct.innerHTML = '<tr><th>Name</th><th>Phone</th><th>Email</th></tr>' +
+    contacts.map(([n,p,e]) => `<tr><td>${n}</td><td>${p}</td><td style="word-break:break-all;">${e}</td></tr>`).join('');
+
+  document.getElementById('dayTabs').addEventListener('click', (e) => {
+    const tab = e.target.closest('.day-tab');
+    if (!tab) return;
+    document.querySelectorAll('.day-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.day-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-' + tab.dataset.day).classList.add('active');
+  });
+</script>
+
+</body>
+</html>
